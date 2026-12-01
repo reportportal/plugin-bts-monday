@@ -86,6 +86,8 @@ public class MondayExtension implements ReportPortalExtensionPoint, DisposableBe
   private static final String MONDAY_GRAPHQL_URL = "https://api.monday.com/v2";
   private static final String MONDAY_UPLOAD_FILE_URL = "https://api.monday.com/v2/file";
   private static final String DOCUMENTATION_LINK_FIELD = "documentationLink";
+  private static final String NAME_FIELD = "name";
+  private static final String PLUGIN_NAME = "Monday";
   private static final String DOCUMENTATION_LINK = "https://reportportal.io/docs/plugins/Monday";
   private static final String PLUGIN_ID = "plugin-bts-monday";
 
@@ -199,6 +201,7 @@ public class MondayExtension implements ReportPortalExtensionPoint, DisposableBe
     Map<String, Object> params = new HashMap<>();
     params.put(ALLOWED_COMMANDS, new ArrayList<>(pluginCommandMapping.get().keySet()));
     params.put(DOCUMENTATION_LINK_FIELD, DOCUMENTATION_LINK);
+    params.put(NAME_FIELD, PLUGIN_NAME);
     params.put(COMMON_COMMANDS, new ArrayList<>(commonPluginCommandMapping.get().keySet()));
     return params;
   }
